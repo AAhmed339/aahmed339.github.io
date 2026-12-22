@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://aahmed339.github.io/sitemap.xml
