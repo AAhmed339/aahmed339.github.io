@@ -461,12 +461,6 @@ window.addEventListener('resize',()=>{if(modal.classList.contains('show')&&modal
     <div class="dashboard-dialog-bar">
         <h2 id="employeeDashboardTitle" data-ar="لوحة أداء الموظفين التفاعلية" data-en="Interactive Employee Performance Dashboard">لوحة أداء الموظفين التفاعلية</h2>
         <div class="dashboard-dialog-actions">
-            <a id="employeeDashboardExternal" class="dashboard-action"
-               href="https://aahmed339.github.io/Employee-Performance-Analytics-Dashboard/?lang=ar"
-               target="_blank" rel="noopener noreferrer"
-               data-ar="فتح في تبويب جديد ↗" data-en="Open in new tab ↗">فتح في تبويب جديد ↗</a>
-            <a class="dashboard-action" href="project_employees.webp" target="_blank"
-               rel="noopener noreferrer" data-ar="صورة التقرير" data-en="Report screenshot">صورة التقرير</a>
             <button id="employeeDashboardClose" class="dashboard-action dashboard-close"
                     type="button" autofocus data-ar="إغلاق ×" data-en="Close ×">إغلاق ×</button>
         </div>
@@ -481,15 +475,14 @@ window.addEventListener('resize',()=>{if(modal.classList.contains('show')&&modal
     const trigger = document.getElementById('employeeDashboardTrigger');
     const dialog = document.getElementById('employeeDashboardDialog');
     const frame = document.getElementById('employeeDashboardFrame');
-    const external = document.getElementById('employeeDashboardExternal');
     const close = document.getElementById('employeeDashboardClose');
-    if (!trigger || !dialog || !frame || !external || !close) return;
+    if (!trigger || !dialog || !frame || !close) return;
 
     const root = document.documentElement;
     const base = 'https://aahmed339.github.io/Employee-Performance-Analytics-Dashboard/';
+    const dashboardUrl = () => root.lang === 'en' ? base : base + '?lang=ar';
     function syncLanguage() {
         const ar = root.lang !== 'en';
-        external.href = ar ? base + '?lang=ar' : base;
         frame.title = ar ? 'لوحة أداء الموظفين التفاعلية' : 'Interactive Employee Performance Dashboard';
         trigger.setAttribute('aria-label', ar ? 'فتح لوحة أداء الموظفين التفاعلية' : 'Open interactive employee performance dashboard');
         trigger.title = ar ? 'عرض الداشبورد التفاعلي' : 'View interactive dashboard';
@@ -498,13 +491,13 @@ window.addEventListener('resize',()=>{if(modal.classList.contains('show')&&modal
     function openDashboard() {
         syncLanguage();
         if (typeof dialog.showModal !== 'function') {
-            window.open(external.href, '_blank', 'noopener,noreferrer');
+            location.assign(dashboardUrl());
             return;
         }
         if (dialog.open) return;
         dialog.showModal();
         root.classList.add('employee-dashboard-open');
-        frame.src = external.href;
+        frame.src = dashboardUrl();
         close.focus();
     }
 
